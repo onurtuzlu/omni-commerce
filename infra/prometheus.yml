@@ -1,0 +1,26 @@
+# Prometheus scrape yapilandirmasi (Dokuman 15 - Observability).
+# Her servis /metrics ucundan Prometheus formatinda metrik yayinlar.
+global:
+  scrape_interval: 10s
+  evaluation_interval: 10s
+
+scrape_configs:
+  - job_name: api-gateway
+    static_configs:
+      - targets: ['api-gateway:3000']
+
+  - job_name: product-service
+    static_configs:
+      - targets: ['product-service:3001']
+
+  - job_name: order-service
+    static_configs:
+      - targets: ['order-service:3002']
+
+  - job_name: payment-service
+    static_configs:
+      - targets: ['payment-service:3003']
+
+  - job_name: prometheus
+    static_configs:
+      - targets: ['localhost:9090']

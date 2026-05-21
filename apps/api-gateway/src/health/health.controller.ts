@@ -1,0 +1,14 @@
+import { Controller, Get } from '@nestjs/common';
+
+/** Kubernetes liveness/readiness probe'lari icin saglik ucu. */
+@Controller('health')
+export class HealthController {
+  @Get()
+  check() {
+    return {
+      status: 'ok',
+      service: 'api-gateway',
+      timestamp: new Date().toISOString(),
+    };
+  }
+}

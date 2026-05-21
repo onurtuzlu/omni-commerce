@@ -1,0 +1,7 @@
+# Omni Commerce icin izole namespace.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: omni-commerce
+  labels:
+    app.kubernetes.io/part-of: omni-commerce

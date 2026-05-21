@@ -1,0 +1,72 @@
+# ============================================================
+# Order Service - Saga Orchestration (kendi order_db'si).
+# TCP 4002: Gateway cagrilari | HTTP 3002: health & /metrics
+# ============================================================
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: order-service
+  namespace: omni-commerce
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: order-service
+  template:
+    metadata:
+      labels:
+        app: order-service
+    spec:
+      containers:
+        - name: order-service
+          image: omni-commerce/order-service:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 3002
+            - name: tcp
+              containerPort: 4002
+          envFrom:
+            - configMapRef:
+                name: omni-config
+          env:
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: omni-secret
+                  key: POSTGRES_PASSWORD
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 3002
+            initialDelaySeconds: 20
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 3002
+            initialDelaySeconds: 45
+            periodSeconds: 15
+          resources:
+            requests:
+              cpu: 100m
+              memory: 192Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: order-service
+  namespace: omni-commerce
+spec:
+  selector:
+    app: order-service
+  ports:
+    - name: http
+      port: 3002
+      targetPort: 3002
+    - name: tcp
+      port: 4002
+      targetPort: 4002

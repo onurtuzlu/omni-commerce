@@ -1,0 +1,27 @@
+# Bagimliliklar
+node_modules/
+
+# Derleme ciktilari
+dist/
+build/
+*.tsbuildinfo
+
+# Ortam degiskenleri (.env.example commit edilir)
+.env
+.env.local
+.env.*.local
+
+# Loglar
+logs/
+*.log
+npm-debug.log*
+
+# Test / coverage
+coverage/
+.nyc_output/
+
+# Editor / OS
+.idea/
+.vscode/
+.DS_Store
+*.swp
